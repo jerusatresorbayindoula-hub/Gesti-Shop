@@ -1,12 +1,424 @@
-/* Style général */
-body {
-    font-family: Arial, sans-serif;
-    margin: 20px;
-    background-color: #f5f5f5;
-    color: #333;
+/* css/style.css — GestiShop */
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box; /* la largeur inclut le padding et la bordure */
 }
 
-/* Titre principal */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #0F172A;
+  background-color: #F8FAFC;
+}
+
 h1 {
-    color: #2563eb;
+  font-size: 22px;
+  margin: 0 0 4px 0;
+}
+
+a {
+  color: #0F766E;
+}
+
+.conteneur {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* ===== Barre de navigation ===== */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  background-color: white;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.nav__logo {
+  font-size: 18px;
+  color: #0F172A;
+  text-decoration: none;
+}
+
+.nav__logo strong {
+  color: #0F766E;
+}
+
+#nav-liens {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.nav__lien {
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: #64748B;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.nav__lien--actif {
+  background-color: #F0FDFA;
+  color: #0F766E;
+}
+
+.nav__compte {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #0F766E;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* ===== Boutons ===== */
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  background-color: white;
+  color: #0F172A;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn--primary {
+  background-color: #0F766E;
+  border-color: #0F766E;
+  color: white;
+}
+
+.btn--primary:hover {
+  background-color: #0B5E58;
+}
+
+.btn--danger {
+  background-color: #DC2626;
+  border-color: #DC2626;
+  color: white;
+}
+
+.btn:disabled {
+  background-color: #E2E8F0;
+  border-color: #E2E8F0;
+  color: #94A3B8;
+  cursor: not-allowed;
+}
+
+/* Contour visible quand on navigue au clavier */
+.btn:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #0F766E;
+}
+
+/* Petits boutons Modifier / Supprimer dans le tableau */
+.btn-icone {
+  padding: 4px 8px;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  background-color: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-icone--danger {
+  border-color: #FECACA;
+  background-color: #FEF2F2;
+  color: #DC2626;
+}
+
+/* ===== Cartes ===== */
+.carte {
+  background-color: white;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.carte--auth {
+  max-width: 420px;
+  margin: 24px auto;
+}
+
+/* ===== Formulaires ===== */
+.champ {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: white;
+}
+
+.aide {
+  margin: 4px 0 0 0;
+  font-size: 12px;
+  color: #64748B;
+}
+
+.erreur {
+  margin: 4px 0 0 0;
+  font-size: 12px;
+  font-weight: bold;
+  color: #DC2626;
+}
+
+.erreur:empty {
+  display: none; /* on cache le paragraphe quand il n'y a pas d'erreur */
+}
+
+/* ===== En-tête d'écran, recherche et filtre ===== */
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+
+.sous-titre {
+  margin: 0;
+  font-size: 12px;
+  color: #64748B;
+}
+
+.outils {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.outils input {
+  flex: 1;
+}
+
+.outils select {
+  width: 220px;
+}
+
+/* ===== Bandeaux ===== */
+.bandeau {
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border: 1px solid #99F6E4;
+  border-radius: 8px;
+  background-color: #F0FDFA;
+  color: #0F766E;
+}
+
+.bandeau--alerte {
+  background-color: #FFFBEB;
+  border-color: #FDE68A;
+  color: #92400E;
+}
+
+/* ===== Tableaux ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border: 1px solid #E2E8F0;
+}
+
+th {
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #64748B;
+  background-color: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.num {
+  text-align: right;
+}
+
+.actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pied-tableau {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #64748B;
+}
+
+/* ===== Badges ===== */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: #EEF2FF;
+  color: #3730A3;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.badge--informatique {
+  background-color: #DBEAFE;
+  color: #1D4ED8;
+}
+
+.badge--telephonie {
+  background-color: #F3E8FF;
+  color: #7E22CE;
+}
+
+.badge--bureautique {
+  background-color: #FEF3C7;
+  color: #B45309;
+}
+
+.badge--danger {
+  background-color: #FEE2E2;
+  color: #DC2626;
+}
+
+.badge--warn {
+  background-color: #FEF3C7;
+  color: #B45309;
+}
+
+.badge--admin {
+  background-color: #0F172A;
+  color: white;
+}
+
+.badge--user {
+  background-color: #E2E8F0;
+  color: #334155;
+}
+
+/* ===== État vide ===== */
+.vide {
+  padding: 32px;
+  text-align: center;
+  color: #64748B;
+  border: 2px dashed #CBD5E1;
+  border-radius: 12px;
+  background-color: white;
+}
+
+/* ===== Toasts (notifications) ===== */
+.toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+}
+
+.toast {
+  margin-top: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background-color: #0F172A;
+  color: white;
+  font-weight: bold;
+}
+
+.toast--succes {
+  border-left: 4px solid #16A34A;
+}
+
+.toast--erreur {
+  border-left: 4px solid #DC2626;
+}
+
+/* ===== Modale <dialog> ===== */
+.modale {
+  width: 480px;
+  max-width: 92%;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+}
+
+.modale::backdrop {
+  background-color: rgba(15, 23, 42, 0.55); /* fond gris foncé derrière */
+}
+
+.modale__titre {
+  margin: 0;
+  padding: 16px 20px;
+  border-bottom: 1px solid #E2E8F0;
+  font-size: 16px;
+}
+
+.modale__corps {
+  padding: 16px 20px;
+}
+
+.modale__pied {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.grille-3 {
+  display: flex;
+  gap: 12px; /* prix, stock, note côte à côte */
+}
+
+/* ===== Écran catégories : tableau + formulaire à côté ===== */
+.deux-colonnes {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.deux-colonnes table {
+  flex: 1;
+}
+
+.deux-colonnes form {
+  width: 300px;
+}
+
+code {
+  padding: 1px 6px;
+  background-color: #F1F5F9;
+  border-radius: 4px;
+  font-size: 12px;
 }
