@@ -1,16 +1,23 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GestiShop - Gestion des produits</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GestiShop — Gestion du catalogue</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-    <h1>GestiShop</h1>
-    <p>Application de gestion des produits.</p>
+  <header class="nav">
+    <a class="nav__logo" href="#/produits">Gesti<strong>Shop</strong></a>
+    <nav id="nav-liens" aria-label="Navigation principale"></nav>
+    <div id="nav-compte" class="nav__compte"></div>
+  </header>
 
-    <script type="module" src="js/main.js"></script>
+  <main id="app" class="conteneur"></main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <dialog id="modale" class="modale"></dialog>
+
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
