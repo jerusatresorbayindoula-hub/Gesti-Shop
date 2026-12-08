@@ -41,6 +41,7 @@ a {
 
 .nav__logo {
   font-size: 18px;
+  font-weight: bold;
   color: #0F172A;
   text-decoration: none;
 }
@@ -421,4 +422,13 @@ code {
   background-color: #F1F5F9;
   border-radius: 4px;
   font-size: 12px;
+}
+/* Étoile de la note : orange comme dans la maquette */
+.etoile {
+  color: #F59E0B;
+}
+
+/* Nom du produit en gras, comme dans la maquette */
+td:first-child {
+font-weight: bold;
 }
