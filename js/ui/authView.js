@@ -1,248 +1,123 @@
-
-// Affichage de l'authentification
-
+// js/ui/authView.js — écrans Connexion / Inscription (M2, M3)
 import { inscrire, connecter } from "../services/auth.js";
 import { validerInscription } from "../utils/validators.js";
 import { toast } from "../utils/helpers.js";
 
-// Afficher les erreurs dans les formulaires
-const afficherErreurs = (form, erreurs) => {
-
-    // Effacer les anciennes erreurs
-    form.querySelectorAll("[data-erreur]").forEach((p) => {
-        p.textContent = "";
-    });
-
-    // Afficher les nouvelles erreurs
-    Object.entries(erreurs).forEach(([champ, message]) => {
-
-        const zone = form.querySelector(
-            `[data-erreur="${champ}"]`
-        );
-
-        if (zone) {
-            zone.textContent = message;
-        }
-    });
+// Exportée : réutilisée par l'écran Utilisateurs (usersView.js)
+export const afficherErreurs = (form, erreurs) => {
+  form.querySelectorAll("[data-erreur]").forEach((p) => (p.textContent = ""));
+  Object.entries(erreurs).forEach(([champ, message]) => {
+    form.querySelector(`[data-erreur="${champ}"]`).textContent = message;
+  });
 };
 
-
-// Gestion de l'inscription
 const brancherInscription = (form) => {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const donnees = Object.fromEntries(new FormData(form));
+    const { confirmation, ...compte } = donnees; // REST : on écarte la confirmation
 
-    form.addEventListener("submit", (event) => {
+    const erreurs = validerInscription(donnees);
+    afficherErreurs(form, erreurs);
+    if (Object.keys(erreurs).length > 0) return;
 
-        event.preventDefault();
-
-        // Récupérer les données du formulaire
-        const donnees = Object.fromEntries(
-            new FormData(form)
-        );
-
-        // REST : séparer la confirmation du compte
-        const { confirmation, ...compte } = donnees;
-
-        // Valider les données
-        const erreurs = validerInscription(donnees);
-
-        afficherErreurs(form, erreurs);
-
-        // Arrêter si des erreurs existent
-        if (Object.keys(erreurs).length > 0) return;
-
-        try {
-
-            // Créer le compte
-            inscrire(compte);
-
-            // Connecter automatiquement le nouvel utilisateur
-            const session = connecter(
-                compte.email,
-                compte.motDePasse
-            );
-
-            toast(`Bienvenue ${session.prenom} !`);
-
-            // Rediriger vers les produits
-            location.hash = "#/produits";
-
-        } catch (erreur) {
-
-            console.error("Erreur inscription :", erreur);
-
-            afficherErreurs(form, {
-                email: erreur.message
-            });
-        }
-    });
+    try {
+      inscrire(compte); // rôle forcé à "user" côté service
+      connecter(compte.email, compte.motDePasse); // connexion automatique (UX)
+      toast(`Bienvenue ${compte.prenom} !`);
+      location.hash = "#/produits";
+    } catch ({ message }) { // DESTRUCTURING de l'erreur
+      afficherErreurs(form, { email: message });
+    }
+  });
 };
 
-
-// Gestion de la connexion
+// Même modèle que l'inscription ; message GÉNÉRIQUE en cas d'échec (M3)
 const brancherConnexion = (form) => {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const { email, motDePasse } = Object.fromEntries(new FormData(form)); // DESTRUCTURING
 
-    form.addEventListener("submit", (event) => {
+    afficherErreurs(form, {});
 
-        event.preventDefault();
-
-        // Récupérer les données du formulaire
-        const donnees = Object.fromEntries(
-            new FormData(form)
-        );
-
-        // Effacer les anciennes erreurs
-        afficherErreurs(form, {});
-
-        try {
-
-            // Vérifier les identifiants et créer la session
-            const session = connecter(
-                donnees.email,
-                donnees.motDePasse
-            );
-
-            toast(`Bienvenue ${session.prenom} !`);
-
-            // Rediriger vers les produits
-            location.hash = "#/produits";
-
-        } catch (erreur) {
-
-            console.error("Erreur connexion :", erreur);
-
-            afficherErreurs(form, {
-                email: erreur.message
-            });
-        }
-    });
+    try {
+      const { prenom } = connecter(email, motDePasse); // session sans mot de passe
+      toast(`Bienvenue ${prenom} !`);
+      location.hash = "#/produits";
+    } catch ({ message }) {
+      afficherErreurs(form, { general: message });
+    }
+  });
 };
 
-
-// Afficher le formulaire d'inscription
+// Écran M2 — pas de champ « rôle » : le compte est toujours user (RG04)
 export const afficherInscription = (conteneur) => {
+  conteneur.innerHTML = `
+    <section class="carte carte--auth">
+      <h1>Créer un compte</h1>
+      <form id="form-inscription" novalidate>
+        <div class="grille-3">
+          <div class="champ">
+            <label for="prenom">Prénom *</label>
+            <input id="prenom" name="prenom" autocomplete="given-name">
+            <p class="erreur" data-erreur="prenom"></p>
+          </div>
+          <div class="champ">
+            <label for="nom">Nom *</label>
+            <input id="nom" name="nom" autocomplete="family-name">
+            <p class="erreur" data-erreur="nom"></p>
+          </div>
+        </div>
 
-    conteneur.innerHTML = `
-        <section class="auth">
+        <div class="champ">
+          <label for="email">Adresse email *</label>
+          <input id="email" name="email" type="email" autocomplete="email">
+          <p class="erreur" data-erreur="email"></p>
+        </div>
 
-            <h1>Créer un compte</h1>
+        <div class="champ">
+          <label for="motDePasse">Mot de passe *</label>
+          <input id="motDePasse" name="motDePasse" type="password" autocomplete="new-password">
+          <p class="aide">8 caractères minimum, dont 1 majuscule et 1 chiffre.</p>
+          <p class="erreur" data-erreur="motDePasse"></p>
+        </div>
 
-            <form id="form-inscription">
+        <div class="champ">
+          <label for="confirmation">Confirmer le mot de passe *</label>
+          <input id="confirmation" name="confirmation" type="password" autocomplete="new-password">
+          <p class="erreur" data-erreur="confirmation"></p>
+        </div>
 
-                <label for="prenom">Prénom</label>
-                <input
-                    type="text"
-                    id="prenom"
-                    name="prenom"
-                    required
-                >
-                <p data-erreur="prenom"></p>
+        <button type="submit" class="btn btn--primary">Créer mon compte</button>
+      </form>
+      <p>Déjà inscrit ? <a href="#/connexion">Se connecter</a></p>
+    </section>`;
 
-                <label for="nom">Nom</label>
-                <input
-                    type="text"
-                    id="nom"
-                    name="nom"
-                    required
-                >
-                <p data-erreur="nom"></p>
-
-                <label for="email">Email</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                >
-                <p data-erreur="email"></p>
-
-                <label for="motDePasse">Mot de passe</label>
-                <input
-                    type="password"
-                    id="motDePasse"
-                    name="motDePasse"
-                    required
-                >
-                <p data-erreur="motDePasse"></p>
-
-                <label for="confirmation">
-                    Confirmer le mot de passe
-                </label>
-
-                <input
-                    type="password"
-                    id="confirmation"
-                    name="confirmation"
-                    required
-                >
-                <p data-erreur="confirmation"></p>
-
-                <button type="submit">
-                    Créer mon compte
-                </button>
-
-            </form>
-
-            <p>
-                Déjà un compte ?
-                <a href="#/connexion">Se connecter</a>
-            </p>
-
-        </section>
-    `;
-
-    const form = conteneur.querySelector(
-        "#form-inscription"
-    );
-
-    brancherInscription(form);
+  brancherInscription(conteneur.querySelector("#form-inscription"));
 };
 
-
-// Afficher le formulaire de connexion
+// Écran M3
 export const afficherConnexion = (conteneur) => {
+  conteneur.innerHTML = `
+    <section class="carte carte--auth">
+      <h1>Connexion</h1>
+      <form id="form-connexion" novalidate>
+        <p class="erreur" data-erreur="general" role="alert"></p>
 
-    conteneur.innerHTML = `
-        <section class="auth">
+        <div class="champ">
+          <label for="email">Adresse email</label>
+          <input id="email" name="email" type="email" autocomplete="email">
+        </div>
 
-            <h1>Se connecter</h1>
+        <div class="champ">
+          <label for="motDePasse">Mot de passe</label>
+          <input id="motDePasse" name="motDePasse" type="password" autocomplete="current-password">
+        </div>
 
-            <form id="form-connexion">
+        <button type="submit" class="btn btn--primary">Se connecter</button>
+      </form>
+      <p>Pas encore de compte ? <a href="#/inscription">Créer un compte</a></p>
+    </section>`;
 
-                <label for="email">Email</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                >
-                <p data-erreur="email"></p>
-
-                <label for="motDePasse">Mot de passe</label>
-                <input
-                    type="password"
-                    id="motDePasse"
-                    name="motDePasse"
-                    required
-                >
-                <p data-erreur="motDePasse"></p>
-
-                <button type="submit">
-                    Se connecter
-                </button>
-
-            </form>
-
-            <p>
-                Pas encore de compte ?
-                <a href="#/inscription">Créer un compte</a>
-            </p>
-
-        </section>
-    `;
-
-    const form = conteneur.querySelector(
-        "#form-connexion"
-    );
-
-    brancherConnexion(form);
+  brancherConnexion(conteneur.querySelector("#form-connexion"));
 };

@@ -12,6 +12,12 @@ export const exigerConnexion = () => {
   if (!estConnecte()) throw new Error("Action réservée aux utilisateurs connectés.");
 };
 
+// Liste des comptes : réservée à l'administrateur (défense en profondeur, RG06)
+export const listerUtilisateurs = () => {
+  if (!estAdmin()) throw new Error("Action réservée aux administrateurs.");
+  return lire(KEYS.USERS);
+};
+
 export const inscrire = ({ prenom, nom, email, motDePasse, role = "user" }) => {
   const users = lire(KEYS.USERS);
   const emailNormalise = email.trim().toLowerCase();
