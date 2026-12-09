@@ -1,5 +1,4 @@
 // js/services/produits.js
-//
 import { KEYS, lire, ecrire } from "./storage.js";
 import { exigerConnexion } from "./auth.js";
 import { listerCategories } from "./categories.js";
@@ -41,7 +40,11 @@ export const modifierProduit = (id, modifications) => {
 
     ecrire(KEYS.PRODUITS, produits); // id protégé
 };
-
 export const supprimerProduit = (id) => {
-    // TODO : exigerConnexion() puis filter() + ecrire()
+  // Refuse l'action si personne n'est connecté
+  exigerConnexion();
+  // On garde tous les produits sauf celui dont l'id correspond
+  const produits = lire(KEYS.PRODUITS).filter((p) => p.id !== id);
+  // On réécrit la liste dans le localStorage
+  ecrire(KEYS.PRODUITS, produits);
 };
