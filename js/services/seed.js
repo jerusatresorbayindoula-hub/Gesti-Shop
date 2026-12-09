@@ -27,15 +27,15 @@ export const initialiserDonnees = () => {
   if (lire(KEYS.USERS, null) === null) {
     ecrire(KEYS.USERS, [{
       id: 1, prenom: "Saliou", nom: "Sarr", email: "saliou@gmail.com",
-      motDePasse: "Admin@2026", role: "admin", creeLe: new Date().toISOString(),
+      motDePasse: "Salioun@2026", role: "admin", creeLe: new Date().toISOString(),
     },
     {
        id: 2, prenom: "tresor", nom: "B", email: "tresor@gmail.com",
-      motDePasse: "Admin@2026", role: "admin", creeLe: new Date().toISOString(),
+      motDePasse: "Tresor@2026", role: "admin", creeLe: new Date().toISOString(),
     },
     {
        id: 3, prenom: "Mariama", nom: "Diallo", email: "mariama@gmail.com",
-      motDePasse: "Admin@2026", role: "admin", creeLe: new Date().toISOString(),
+      motDePasse: "Mariama@2026", role: "admin", creeLe: new Date().toISOString(),
     }
   ]);
   }
