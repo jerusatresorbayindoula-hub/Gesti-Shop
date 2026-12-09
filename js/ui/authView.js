@@ -7,12 +7,18 @@ import { toast } from "../utils/helpers.js";
 
 // Afficher les erreurs dans les formulaires
 const afficherErreurs = (form, erreurs) => {
+
+    // Effacer les anciennes erreurs
     form.querySelectorAll("[data-erreur]").forEach((p) => {
         p.textContent = "";
     });
 
+    // Afficher les nouvelles erreurs
     Object.entries(erreurs).forEach(([champ, message]) => {
-        const zone = form.querySelector(`[data-erreur="${champ}"]`);
+
+        const zone = form.querySelector(
+            `[data-erreur="${champ}"]`
+        );
 
         if (zone) {
             zone.textContent = message;
@@ -20,24 +26,32 @@ const afficherErreurs = (form, erreurs) => {
     });
 };
 
+
 // Gestion de l'inscription
 const brancherInscription = (form) => {
+
     form.addEventListener("submit", (event) => {
+
         event.preventDefault();
 
         // Récupérer les données du formulaire
-        const donnees = Object.fromEntries(new FormData(form));
+        const donnees = Object.fromEntries(
+            new FormData(form)
+        );
 
-        // REST : séparer la confirmation du reste du compte
+        // REST : séparer la confirmation du compte
         const { confirmation, ...compte } = donnees;
 
         // Valider les données
         const erreurs = validerInscription(donnees);
+
         afficherErreurs(form, erreurs);
 
+        // Arrêter si des erreurs existent
         if (Object.keys(erreurs).length > 0) return;
 
         try {
+
             // Créer le compte
             inscrire(compte);
 
@@ -53,6 +67,7 @@ const brancherInscription = (form) => {
             location.hash = "#/produits";
 
         } catch (erreur) {
+
             console.error("Erreur inscription :", erreur);
 
             afficherErreurs(form, {
@@ -62,18 +77,24 @@ const brancherInscription = (form) => {
     });
 };
 
+
 // Gestion de la connexion
 const brancherConnexion = (form) => {
+
     form.addEventListener("submit", (event) => {
+
         event.preventDefault();
 
         // Récupérer les données du formulaire
-        const donnees = Object.fromEntries(new FormData(form));
+        const donnees = Object.fromEntries(
+            new FormData(form)
+        );
 
         // Effacer les anciennes erreurs
         afficherErreurs(form, {});
 
         try {
+
             // Vérifier les identifiants et créer la session
             const session = connecter(
                 donnees.email,
@@ -86,6 +107,7 @@ const brancherConnexion = (form) => {
             location.hash = "#/produits";
 
         } catch (erreur) {
+
             console.error("Erreur connexion :", erreur);
 
             afficherErreurs(form, {
@@ -95,10 +117,13 @@ const brancherConnexion = (form) => {
     });
 };
 
+
 // Afficher le formulaire d'inscription
 export const afficherInscription = (conteneur) => {
+
     conteneur.innerHTML = `
         <section class="auth">
+
             <h1>Créer un compte</h1>
 
             <form id="form-inscription">
@@ -139,7 +164,10 @@ export const afficherInscription = (conteneur) => {
                 >
                 <p data-erreur="motDePasse"></p>
 
-                <label for="confirmation">Confirmer le mot de passe</label>
+                <label for="confirmation">
+                    Confirmer le mot de passe
+                </label>
+
                 <input
                     type="password"
                     id="confirmation"
@@ -151,24 +179,31 @@ export const afficherInscription = (conteneur) => {
                 <button type="submit">
                     Créer mon compte
                 </button>
+
             </form>
 
             <p>
                 Déjà un compte ?
                 <a href="#/connexion">Se connecter</a>
             </p>
+
         </section>
     `;
 
-    const form = conteneur.querySelector("#form-inscription");
+    const form = conteneur.querySelector(
+        "#form-inscription"
+    );
 
     brancherInscription(form);
 };
 
+
 // Afficher le formulaire de connexion
 export const afficherConnexion = (conteneur) => {
+
     conteneur.innerHTML = `
         <section class="auth">
+
             <h1>Se connecter</h1>
 
             <form id="form-connexion">
@@ -194,16 +229,20 @@ export const afficherConnexion = (conteneur) => {
                 <button type="submit">
                     Se connecter
                 </button>
+
             </form>
 
             <p>
                 Pas encore de compte ?
                 <a href="#/inscription">Créer un compte</a>
             </p>
+
         </section>
     `;
 
-    const form = conteneur.querySelector("#form-connexion");
+    const form = conteneur.querySelector(
+        "#form-connexion"
+    );
 
     brancherConnexion(form);
 };

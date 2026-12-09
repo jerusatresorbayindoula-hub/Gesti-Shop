@@ -25,7 +25,7 @@ export const creerCategorie = ({ libelle, description = "" }) => {
     return categorie;
 };
 
-export const modifierCategorie = (id, { libelle, description }) => {
+export const modifierCategorie = (id, { libelle, description = ""}) => {
     // TODO : exigerConnexion(), puis map + SPREAD : { ...c, libelle, description }
     // Attention : le code ne change JAMAIS (les produits y font référence) — RG09
     exigerConnexion();
@@ -37,7 +37,7 @@ export const modifierCategorie = (id, { libelle, description }) => {
         throw new Error("Le libellé est obligatoire");
     }
     const misAJour = categories.map((c) => {
-        c.id === id ? [...c, libelle = libelle.trim(), description] : [...c];
+        c.id === id ? [...c, libelle = libelle.trim(), description] : [c];
     })
     ecrire(KEYS.CATEGORIES, misAJour);
     return misAJour.find((c) => c.id === id);
@@ -47,9 +47,9 @@ export const supprimerCategorie = (id) => {
     // TODO : retrouver la catégorie, refuser si compterProduits(code) > 0 — RG08
     // sinon filter() puis ecrire()
     exigerConnexion();
-    const categories = listerCategories;
+    const categories = listerCategories();
     const categorie = categories.find((c) => c.id === id)
-    if (!categories) {
+    if (!categorie) {
         throw new Error("Catégorie introuvable");
     }
     const nombreDeProduits = compterProduits(categorie.code);
@@ -62,5 +62,6 @@ export const supprimerCategorie = (id) => {
         }
         throw new Error(message);
     }
+    ecrire(KEYS.CATEGORIES, categories.filter((c) => c.id !== id));
 };
 
