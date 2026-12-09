@@ -1,5 +1,5 @@
 // js/services/categories.js
-//
+
 import { KEYS, lire, ecrire } from "./storage.js";
 import { exigerConnexion } from "./auth.js";
 import { nextId, slugify } from "../utils/helpers.js";
