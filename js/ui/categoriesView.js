@@ -17,12 +17,30 @@ export const afficherCategories = (conteneur, session) => {
             <td>${escapeHtml(c.code)}</td>
             <td>${compterProduits(c.code)}</td>
             ${peutModifier ? `
-                <td>
-                    <button data-action="modifier" data-id="${c.id}">Modifier</button>
-                    <button data-action="supprimer" data-id="${c.id}">Supprimer</button>
-                </td>` : ""}
+                
+            <td class="actions">
+                <button
+                    class="btn-icone"
+                    data-action="modifier"
+                    data-id="${c.id}"
+                    title="Modifier"
+                    aria-label="Modifier"
+                >
+                    <i class="fa-regular fa-pen-to-square" style="color: rgb(47, 44, 48);"></i>
+                </button>
+
+                <button
+                    class="btn-icone btn-icone--danger"
+                    data-action="supprimer"
+                    data-id="${c.id}"
+                    title="Supprimer"
+                    aria-label="Supprimer"
+                >
+                    <i class="fa-regular fa-trash-can" style="color: rgb(28, 26, 29);"></i>
+                </button>
+            </td>` : ""}
         </tr>
-    `).join("");
+`).join("");
 
   // 3. Le formulaire seulement si connecté
   const formulaire = peutModifier ? `
@@ -37,7 +55,9 @@ export const afficherCategories = (conteneur, session) => {
             <label for="description">Description</label>
             <textarea id="description" name="description"></textarea>
 
-            <button type="submit" id="btn-valider">Ajouter</button>
+           <button type="submit" id="btn-valider" class="btn btn--primary">
+              Ajouter
+          </button>
         </form>` : "";
 
   // 4. On affiche tout
