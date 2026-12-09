@@ -34,11 +34,24 @@ export const inscrire = ({ prenom, nom, email, motDePasse, role = "user" }) => {
   return utilisateur;
 };
 
+
 export const connecter = (email, motDePasse) => {
-  // TODO 1 : retrouver l'utilisateur (email normalisé ET mot de passe identiques)
-  // TODO 2 : introuvable => throw new Error("Email ou mot de passe incorrect.")
-  // TODO 3 : retirer le mot de passe grâce au REST :
-  //          const { motDePasse: _mdp, ...session } = utilisateur;
-  // TODO 4 : enregistrer la session (KEYS.SESSION) puis la retourner
+  const users = lire(KEYS.USERS);
+  const emailNormalise = email.trim().toLowerCase();
+
+  const utilisateur = users.find(
+    (u) => u.email === emailNormalise && u.motDePasse === motDePasse
+  );
+
+  if (!utilisateur) {
+    throw new Error("Email ou mot de passe incorrect.");
+  }
+
+  const { motDePasse: _mdp, ...session } = utilisateur;
+
+  ecrire(KEYS.SESSION, session);
+
+  return session;
 };
+
 export const deconnecter = () => supprimer(KEYS.SESSION);

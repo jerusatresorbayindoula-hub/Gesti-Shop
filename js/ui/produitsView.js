@@ -9,17 +9,36 @@ import { escapeHtml, formatPrix, toast } from "../utils/helpers.js";
 const libelleDe = (code) =>
   listerCategories().find((c) => c.code === code)?.libelle ?? code;
 
+
+const classeBadgeDe = (code) => {
+  if (code === "informatique") return "badge--informatique";
+  if (code === "telephonie") return "badge--telephonie";
+  if (code === "bureautique") return "badge--bureautique";
+  return "";
+};
+
+
 // Paramètre DESTRUCTURÉ : on ne prend que ce dont on a besoin
 const ligneProduit = ({ id, nom, categorie, prix, stock, note }, peutModifier) => `
   <tr>
     <td>${escapeHtml(nom)}</td>
-    <td><span class="badge">${escapeHtml(libelleDe(categorie))}</span></td>
+
+    <td>
+    <span class="badge ${classeBadgeDe(categorie)}">
+        ${escapeHtml(libelleDe(categorie))}
+    </span>
+    </td>
+
     <td class="num">${formatPrix(prix)}</td>
     <td class="num">${stock === 0 ? '<span class="badge badge--danger">Rupture</span>' : stock}</td>
     <td class="num"><span class="etoile">★</span> ${note.toFixed(1)}</td>
     ${peutModifier ? `<td class="actions">
-      <button class="btn-icone" data-action="modifier" data-id="${id}">Modifier</button>
-      <button class="btn-icone btn-icone--danger" data-action="supprimer" data-id="${id}">Supprimer</button>
+      <button class="btn-icone" data-action="modifier" data-id="${id}" title="Modifier" aria-label="Modifier">
+        <i class="fa-regular fa-pen-to-square" style="color: rgb(47, 44, 48);"></i>
+        </button>
+        <button class="btn-icone btn-icone--danger" data-action="supprimer" data-id="${id}" title="Supprimer" aria-label="Supprimer">
+        <i class="fa-regular fa-trash-can" style="color: #dc2626;""></i>
+        </button>
     </td>` : ""}
   </tr>`;
 

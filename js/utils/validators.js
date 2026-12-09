@@ -17,6 +17,27 @@ export const validerInscription = ({ prenom, nom, email, motDePasse, confirmatio
 };
 
 export const validerProduit = ({ nom, categorie, prix, stock, note }) => {
-    // TODO : nom ≥ 2 caractères, catégorie obligatoire,
-    // prix entier > 0, stock entier ≥ 0, note entre 0 et 5
+    const erreurs = {};
+
+    if (!nom || nom.trim().length < 2) {
+        erreurs.nom = "Le nom doit contenir au moins 2 caractères.";
+    }
+
+    if (!categorie) {
+        erreurs.categorie = "La catégorie est obligatoire.";
+    }
+
+    if (prix === "" || !Number.isInteger(Number(prix)) || Number(prix) <= 0) {
+        erreurs.prix = "Le prix doit être un entier supérieur à 0.";
+    }
+
+    if (stock === "" || !Number.isInteger(Number(stock)) || Number(stock) < 0) {
+        erreurs.stock = "Le stock doit être un entier supérieur ou égal à 0.";
+    }
+
+    if (note === "" || !Number.isFinite(Number(note)) || Number(note) < 0 || Number(note) > 5) {
+        erreurs.note = "La note doit être comprise entre 0 et 5.";
+    }
+
+    return erreurs;
 };
