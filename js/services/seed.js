@@ -30,7 +30,7 @@ export const initialiserDonnees = () => {
       motDePasse: "Admin@2026", role: "admin", creeLe: new Date().toISOString(),
     },
     {
-       id: 2, prenom: "tresor", nom: "B", email: "tresor@gmail.com",
+       id: 2, prenom: "tresor", nom: "Bayindoula", email: "tresor@gmail.com",
       motDePasse: "Admin@2026", role: "admin", creeLe: new Date().toISOString(),
     },
     {
